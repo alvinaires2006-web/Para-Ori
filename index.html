@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Oriana ❤️</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff4d88,#99004d);
+  font-family: 'Segoe UI', sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+
+/* Pantalla inicial */
+#startScreen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  z-index:10;
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:1.2rem;
+  cursor:pointer;
+  background:white;
+  color:#99004d;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Carta */
+.card{
+  width:320px;
+  height:400px;
+  background:#fff0f5;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(0,0,0,0.4);
+  padding:20px;
+  text-align:center;
+  transform:scale(0);
+  transition:0.6s;
+  color:#99004d;
+}
+
+.card.active{
+  transform:scale(1);
+}
+
+h1{
+  font-size:2rem;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 5px #ff99cc; }
+  to{ text-shadow:0 0 20px #ff0066; }
+}
+
+/* Corazones lluvia */
+.heart{
+  position:absolute;
+  color:red;
+  animation: fall linear infinite;
+}
+
+@keyframes fall{
+  0%{ transform: translateY(-10vh); opacity:1;}
+  100%{ transform: translateY(110vh); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+  <h2>Tengo algo especial para ti 💌</h2>
+  <button onclick="start()">Abrir</button>
+</div>
+
+<div class="card" id="card">
+  <h1>Oriana ❤️</h1>
+  <p>
+    Desde que llegaste a mi vida,<br><br>
+    todo tiene más color,<br>
+    más emoción,<br>
+    más sentido.<br><br>
+    Esto no es solo una sorpresa…<br>
+    es una pequeña muestra<br>
+    de lo especial que eres para mí.<br><br>
+    Te Amo 💖
+  </p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9b4a5e8a26.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function start(){
+  document.getElementById("startScreen").style.display="none";
+  document.getElementById("card").classList.add("active");
+  document.getElementById("music").play();
+  createHearts();
+}
+
+function createHearts(){
+  setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},8000);
+  },300);
+}
+</script>
+
+</body>
+</html>
